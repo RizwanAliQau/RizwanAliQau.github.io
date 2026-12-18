@@ -1,6 +1,5 @@
-@import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
-@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/inter';
 
 @tailwind base;
 @tailwind components;
@@ -8,75 +7,94 @@
 
 @layer base {
   html {
-    @apply scroll-smooth antialiased;
+    @apply antialiased;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-paper text-ink font-sans leading-relaxed;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(15, 118, 110, 0.12), transparent 55%),
-      radial-gradient(ellipse 60% 40% at 95% 5%, rgba(72, 101, 129, 0.1), transparent 50%),
-      linear-gradient(180deg, #f7fafc 0%, #ebf4f8 40%, #f7fafc 100%);
-    background-attachment: fixed;
+    @apply bg-surface font-sans text-[15px] leading-relaxed text-ink sm:text-base;
+    font-feature-settings: 'cv11', 'ss01';
   }
 
   html.dark body {
-    @apply bg-ink text-paper;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(45, 212, 191, 0.12), transparent 55%),
-      radial-gradient(ellipse 60% 40% at 95% 5%, rgba(130, 154, 177, 0.08), transparent 50%),
-      linear-gradient(180deg, #0b1c2c 0%, #102a43 45%, #0b1c2c 100%);
+    @apply bg-night text-slate-200;
   }
 
   ::selection {
-    @apply bg-signal text-white;
+    @apply bg-accent text-white;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.accent.DEFAULT');
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: theme('colors.accent.bright');
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
-  .section-shell {
+  .shell {
     @apply mx-auto w-full max-w-site px-5 sm:px-8;
   }
 
-  .section-title {
-    @apply text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-signal dark:text-teal-300;
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-accent dark:text-accent-bright;
   }
 
-  .section-heading {
-    @apply mt-3 font-display text-3xl leading-tight tracking-tight text-ink dark:text-paper sm:text-4xl;
+  .subhead {
+    @apply text-xs font-semibold uppercase tracking-[0.12em] text-ink-faint dark:text-slate-400;
   }
 
-  .section-lede {
-    @apply mt-4 max-w-prose text-base text-ink-muted dark:text-slate-300;
+  .text-muted {
+    @apply text-ink-muted dark:text-slate-400;
+  }
+
+  .text-strong {
+    @apply text-ink dark:text-white;
+  }
+
+  .link {
+    @apply text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent dark:text-accent-bright dark:decoration-accent-bright/40 dark:hover:decoration-accent-bright;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-md bg-signal px-5 py-2.5 text-sm font-medium text-white shadow-glow transition duration-300 hover:bg-signal-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal;
+    @apply btn bg-accent text-white hover:bg-accent-deep dark:bg-accent-bright dark:text-night dark:hover:bg-white;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-md border border-paper-border/80 bg-white/60 px-5 py-2.5 text-sm font-medium text-ink backdrop-blur transition duration-300 hover:border-signal/40 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal dark:border-white/15 dark:bg-white/5 dark:text-paper dark:hover:bg-white/10;
+    @apply btn border border-line-strong bg-white text-ink hover:border-accent/50 hover:text-accent dark:border-night-line dark:bg-night-raised dark:text-slate-200 dark:hover:border-accent-bright/50 dark:hover:text-white;
   }
 
-  .optical-grid {
-    background-image:
-      linear-gradient(rgba(16, 42, 67, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(16, 42, 67, 0.05) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
+  .card {
+    @apply rounded-xl border border-line bg-white dark:border-night-line dark:bg-night-raised;
   }
 
-  html.dark .optical-grid {
-    background-image:
-      linear-gradient(rgba(247, 250, 252, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(247, 250, 252, 0.06) 1px, transparent 1px);
+  .chip {
+    @apply inline-flex items-center rounded-md border border-line bg-surface-alt px-2.5 py-1 text-[13px] text-ink-muted dark:border-night-line dark:bg-night dark:text-slate-300;
   }
 
-  .divider-line {
-    @apply border-paper-border/70 dark:border-white/10;
-  }
-
-  .reveal {
-    @apply animate-rise;
+  .badge {
+    @apply inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide;
   }
 }

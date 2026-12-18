@@ -1,52 +1,50 @@
 ---
-import PublicationCard from './PublicationCard.astro';
-import { publications, workingPapers } from '../data/publications';
+import Section from './Section.astro';
+import PublicationItem from './PublicationItem.astro';
+import { site } from '../data/site';
+import { journalArticles, underReview, conferencePapers, inPreparation } from '../data/publications';
 
-const journalPapers = publications.filter((p) => p.type === 'journal');
-const conferencePapers = publications.filter((p) => p.type === 'conference');
+const groups = [
+  { title: 'Journal articles', items: journalArticles },
+  { title: 'Journal papers under review', items: underReview },
+  { title: 'Conference papers', items: conferencePapers },
+  { title: 'Manuscripts in preparation', items: inPreparation },
+].filter((g) => g.items.length > 0);
 ---
 
-<section id="publications" class="border-b divider-line py-16 sm:py-24">
-  <div class="section-shell">
-    <div class="max-w-2xl">
-      <p class="section-title">Publications</p>
-      <h2 class="section-heading">Peer-reviewed research</h2>
-      <p class="section-lede">
-        Journal and conference work in visual anomaly detection, self-supervised learning, and industrial computer vision.
-      </p>
-    </div>
-
-    <div class="mt-12">
-      <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">
-        Journal Articles
-      </h3>
-      <div class="mt-2 border-t border-paper-border/70 dark:border-white/10">
-        {journalPapers.map((paper) => <PublicationCard publication={paper} />)}
-      </div>
-    </div>
-
-    <div class="mt-12">
-      <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">
-        Conference Papers
-      </h3>
-      <div class="mt-2 border-t border-paper-border/70 dark:border-white/10">
-        {conferencePapers.map((paper) => <PublicationCard publication={paper} />)}
-      </div>
-    </div>
-
+<Section
+  id="publications"
+  title="Publications"
+  intro="Peer-reviewed work on visual anomaly detection, self-supervised learning and industrial computer vision."
+  tone="alt"
+>
+  <div class="space-y-12">
     {
-      workingPapers.length > 0 && (
-        <div class="mt-12">
-          <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">
-            Working Papers
+      groups.map((group) => (
+        <div>
+          <h3 class="subhead flex items-baseline gap-2 border-b border-line pb-3 dark:border-night-line">
+            {group.title}
+            <span class="font-normal tabular-nums text-ink-faint/80 dark:text-slate-500">({group.items.length})</span>
           </h3>
-          <div class="mt-2 border-t border-paper-border/70 dark:border-white/10">
-            {workingPapers.map((paper) => (
-              <PublicationCard publication={paper} />
+          <ol class="divide-y divide-line dark:divide-night-line">
+            {group.items.map((publication) => (
+              <PublicationItem publication={publication} />
             ))}
-          </div>
+          </ol>
         </div>
-      )
+      ))
     }
   </div>
-</section>
+
+  {
+    site.links.scholar && (
+      <p class="mt-10 text-sm text-muted">
+        Citation counts and the most recent list are on{' '}
+        <a href={site.links.scholar} target="_blank" rel="noopener noreferrer" class="link">
+          Google Scholar
+        </a>
+        .
+      </p>
+    )
+  }
+</Section>

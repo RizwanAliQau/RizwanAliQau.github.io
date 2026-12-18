@@ -1,0 +1,31 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  intro?: string;
+  tone?: 'plain' | 'alt';
+}
+
+const { id, title, intro, tone = 'plain' } = Astro.props;
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-title`}
+  class:list={[
+    'border-t border-line py-16 dark:border-night-line sm:py-20',
+    tone === 'alt' && 'bg-surface-alt dark:bg-night-raised/40',
+  ]}
+>
+  <div class="shell grid gap-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
+    <header class="lg:sticky lg:top-24 lg:self-start">
+      <h2 id={`${id}-title`} class="font-serif text-[1.75rem] font-semibold leading-tight tracking-tight text-strong">
+        {title}
+      </h2>
+      {intro && <p class="mt-3 max-w-md text-sm leading-6 text-muted">{intro}</p>}
+    </header>
+    <div class="min-w-0">
+      <slot />
+    </div>
+  </div>
+</section>

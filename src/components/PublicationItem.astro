@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+import { selfNames, type Publication } from '../data/publications';
+
+interface Props {
+  publication: Publication;
+}
+
+const { publication: p } = Astro.props;
+
+const links = [
+  p.doi && { href: `https://doi.org/${p.doi}`, label: 'DOI' },
+  p.preprint && { href: p.preprint, label: 'Preprint' },
+].filter(Boolean) as { href: string; label: string }[];
+
+const venueLine =
+  p.status === 'under-review' ? `Under review at ${p.venue}` : p.status === 'in-preparation' ? 'In preparation' : p.venue;
+---
+
+<li
+  id={`pub-${p.id}`}
+  class="grid gap-x-6 gap-y-1 rounded-sm py-5 transition-[background-color,box-shadow] duration-700 target:bg-accent-soft target:shadow-[0_0_0_12px_#EAF1FA] dark:target:bg-[#15243b] dark:target:shadow-[0_0_0_12px_#15243b] sm:grid-cols-[3.5rem_minmax(0,1fr)]"
+>
+  <p class="text-sm font-medium tabular-nums text-ink-faint dark:text-slate-500">{p.year ?? '—'}</p>
+  <div>
+    <h4 class="text-[15px] font-semibold leading-snug text-strong sm:text-base">{p.title}</h4>
+    <p class="mt-1.5 text-sm text-muted">
+      {
+        p.authors.map((author, i) => (
+          <>
+            {selfNames.includes(author) ? (
+              <strong class="font-semibold text-ink dark:text-slate-200">{author}</strong>
+            ) : (
+              author
+            )}
+            {i < p.authors.length - 1 && ', '}
+          </>
+        ))
+      }
+    </p>
+    <p class="mt-0.5 text-sm text-muted">
+      <em class="text-ink/80 dark:text-slate-300">{venueLine}</em>{p.details && <>, {p.details}</>}
+    </p>
+    {
+      (links.length > 0 || (p.firstAuthor && p.type === 'journal')) && (
+        <div class="mt-2.5 flex flex-wrap items-center gap-2">
+          {p.firstAuthor && p.type === 'journal' && (
+            <span class="badge bg-accent-soft text-accent dark:bg-accent/20 dark:text-accent-bright">First author</span>
+          )}
+          {links.map((link) => (
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 rounded border border-line px-2 py-0.5 text-xs font-medium text-ink-muted transition-colors hover:border-accent/50 hover:text-accent dark:border-night-line dark:text-slate-300 dark:hover:border-accent-bright/50 dark:hover:text-accent-bright"
+            >
+              {link.label}
+              <Icon name="external" class="h-3 w-3" />
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</li>

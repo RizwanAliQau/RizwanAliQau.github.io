@@ -1,102 +1,119 @@
 ---
+import Icon from './Icon.astro';
 import { site } from '../data/site';
+import { journalArticles, conferencePapers, underReview } from '../data/publications';
+import { education } from '../data/experience';
 
-const nav = [
-  { href: '#research', label: 'Research' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#publications', label: 'Publications' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#contact', label: 'Contact' },
+const phd = education[0];
+
+const metrics = [
+  { value: journalArticles.length, label: 'SCIE journal papers' },
+  { value: conferencePapers.length, label: 'Conference papers' },
+  { value: site.metrics.citations, label: 'Citations' },
+  { value: site.metrics.hIndex, label: 'h-index' },
 ];
+
+const profiles = [
+  site.links.scholar && { href: site.links.scholar, label: 'Google Scholar', icon: 'scholar' as const },
+  { href: site.links.github, label: 'GitHub', icon: 'github' as const },
+  { href: site.links.linkedin, label: 'LinkedIn', icon: 'linkedin' as const },
+].filter(Boolean) as { href: string; label: string; icon: 'scholar' | 'github' | 'linkedin' }[];
 ---
 
-<header class="sticky top-0 z-50 border-b border-paper-border/60 bg-paper/75 backdrop-blur-md dark:border-white/10 dark:bg-ink/70">
-  <div class="section-shell flex items-center justify-between py-3.5">
-    <a href="/" class="font-display text-lg tracking-tight text-ink transition hover:text-signal dark:text-paper dark:hover:text-teal-300">
-      {site.name}
-    </a>
-    <div class="flex items-center gap-2 sm:gap-4">
-      <nav class="hidden items-center gap-5 text-sm text-ink-muted md:flex dark:text-slate-300">
+<section id="top" class="relative overflow-hidden">
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-gradient-to-b from-accent-soft/70 to-transparent dark:from-accent/10"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="shell relative grid gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-16 lg:py-24">
+    <div>
+      <p class="eyebrow">{site.role} · {site.organization}</p>
+      <h1 class="mt-4 font-serif text-[2.5rem] font-semibold leading-[1.08] tracking-tight text-strong sm:text-5xl lg:text-[3.5rem]">
+        {site.name}<span class="font-normal text-ink-faint dark:text-slate-500"
+          ><span class="hidden sm:inline">, </span><span class="block sm:inline">{site.postNominal}</span></span
+        >
+      </h1>
+      <p class="mt-4 text-lg text-ink-muted dark:text-slate-300 sm:text-xl">{site.tagline}</p>
+
+      <div class="mt-7 max-w-prose space-y-4 text-[15px] leading-7 text-muted sm:text-base">
+        {site.profile.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href={site.cvPath} class="btn-primary" download>
+          <Icon name="download" />
+          Download CV
+        </a>
+        <a href={`mailto:${site.email}`} class="btn-secondary">
+          <Icon name="mail" />
+          {site.email}
+        </a>
+      </div>
+
+      <ul class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
         {
-          nav.map((item) => (
-            <a href={item.href} class="transition hover:text-ink dark:hover:text-paper">
-              {item.label}
-            </a>
+          profiles.map((p) => (
+            <li>
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 transition-colors hover:text-accent dark:hover:text-accent-bright"
+              >
+                <Icon name={p.icon} />
+                {p.label}
+              </a>
+            </li>
           ))
         }
-      </nav>
-      <button
-        id="theme-toggle"
-        type="button"
-        aria-label="Toggle dark mode"
-        class="rounded-md border border-paper-border/80 p-2 text-ink-muted transition hover:border-signal/40 hover:text-ink dark:border-white/15 dark:text-slate-300 dark:hover:text-paper"
-      >
-        <svg class="h-4 w-4 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
-        </svg>
-        <svg class="hidden h-4 w-4 dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-        </svg>
-      </button>
+        <li class="inline-flex items-center gap-2">
+          <Icon name="pin" />
+          {site.location}
+        </li>
+      </ul>
     </div>
-  </div>
-</header>
 
-<section class="relative overflow-hidden border-b divider-line">
-  <div class="pointer-events-none absolute inset-0 optical-grid animate-fade" aria-hidden="true"></div>
-  <div
-    class="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-signal/20 blur-3xl animate-drift dark:bg-teal-400/15"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="pointer-events-none absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-ink/10 blur-3xl animate-drift dark:bg-slate-200/10"
-    style="animation-delay: -6s"
-    aria-hidden="true"
-  ></div>
+    <aside class="card p-6 shadow-[0_1px_2px_rgba(15,27,45,0.04),0_12px_32px_-12px_rgba(15,27,45,0.12)] dark:shadow-none" aria-label="At a glance">
+      {
+        site.photo && (
+          <img
+            src={site.photo}
+            alt={`Portrait of ${site.name}`}
+            width="96"
+            height="96"
+            class="mb-5 h-24 w-24 rounded-full object-cover ring-1 ring-line dark:ring-night-line"
+          />
+        )
+      }
+      <p class="subhead">At a glance</p>
+      <dl class="mt-4 space-y-4 text-sm">
+        <div>
+          <dt class="text-ink-faint dark:text-slate-500">Position</dt>
+          <dd class="mt-0.5 font-medium text-strong">{site.role}</dd>
+          <dd class="text-muted">{site.organization}</dd>
+        </div>
+        <div>
+          <dt class="text-ink-faint dark:text-slate-500">Education</dt>
+          <dd class="mt-0.5 font-medium text-strong">{phd.degree}</dd>
+          <dd class="text-muted">{phd.institution}, {phd.period.split('–').pop()?.trim()}</dd>
+        </div>
+      </dl>
 
-  <div class="section-shell relative flex min-h-[calc(100svh-3.75rem)] flex-col justify-center py-16 sm:py-24">
-    <p class="section-title animate-rise">{site.role}</p>
-    <h1 class="mt-5 max-w-4xl font-display text-5xl leading-[1.05] tracking-tight text-ink animate-rise-delay dark:text-paper sm:text-6xl lg:text-7xl">
-      {site.name}
-    </h1>
-    <p class="mt-6 max-w-xl text-lg text-ink-muted animate-rise-delay-2 dark:text-slate-300 sm:text-xl">
-      {site.focusLine}
-    </p>
-    <div class="mt-10 flex flex-wrap gap-3 animate-rise-delay-2">
-      <a href={site.cvPath} class="btn-primary" download>
-        Download CV
-      </a>
-      <a href={`mailto:${site.email}`} class="btn-secondary">
-        {site.email}
-      </a>
-    </div>
-  </div>
-</section>
-
-<section id="about" class="border-b divider-line py-14 sm:py-16">
-  <div class="section-shell grid gap-10 lg:grid-cols-[1.35fr_0.9fr] lg:gap-16">
-    <div>
-      <p class="section-title">About</p>
-      <h2 class="section-heading">Vision systems that inspect with less labels</h2>
-      <p class="section-lede whitespace-pre-line">{site.about}</p>
-    </div>
-    <dl class="grid gap-6 self-end border-l border-signal/30 pl-6 sm:pl-8">
-      <div>
-        <dt class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">Education</dt>
-        <dd class="mt-2 text-sm leading-relaxed text-ink-muted dark:text-slate-300">{site.education}</dd>
-      </div>
-      <div>
-        <dt class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">Affiliation</dt>
-        <dd class="mt-2 text-sm leading-relaxed text-ink-muted dark:text-slate-300">
-          MSIS Lab · {site.location}
-        </dd>
-      </div>
-      <div>
-        <dt class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">Focus</dt>
-        <dd class="mt-2 text-sm leading-relaxed text-ink-muted dark:text-slate-300">
-          Self-supervised learning · Pseudo-anomaly insertion · Industrial visual inspection
-        </dd>
-      </div>
-    </dl>
+      <dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line dark:border-night-line dark:bg-night-line">
+        {
+          metrics.map((m) => (
+            <div class="bg-white px-4 py-3.5 dark:bg-night-raised">
+              <dt class="text-xs text-muted">{m.label}</dt>
+              <dd class="mt-1 font-serif text-[1.75rem] font-semibold leading-none text-strong">{m.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="mt-3 text-xs leading-5 text-ink-faint dark:text-slate-500">
+        Citations and h-index from Google Scholar, {site.metrics.asOf}. {underReview.length} further journal papers under review.
+      </p>
+    </aside>
   </div>
 </section>

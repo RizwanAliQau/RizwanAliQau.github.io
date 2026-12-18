@@ -4,44 +4,146 @@ interface Props {
   description?: string;
 }
 
-const { title, description } = Astro.props;
 import '../styles/global.css';
 import { site } from '../data/site';
+import { education, experience } from '../data/experience';
+
+const { title, description } = Astro.props;
 
 const pageTitle = title ?? site.title;
 const pageDescription = description ?? site.description;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL('/og-image.png', site.url).href;
+
+const sameAs = [site.links.scholar, site.links.github, site.links.linkedin].filter(Boolean);
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  honorificSuffix: site.postNominal,
+  jobTitle: site.role,
+  worksFor: { '@type': 'Organization', name: site.organization },
+  alumniOf: [...new Set(education.map((e) => e.institution))].map((name) => ({
+    '@type': 'CollegeOrUniversity',
+    name,
+  })),
+  hasOccupation: experience.map((e) => ({ '@type': 'Occupation', name: e.role })),
+  email: `mailto:${site.email}`,
+  url: site.url,
+  sameAs,
+  knowsAbout: site.researchInterests,
+};
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <meta name="author" content={site.name} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://rizwanaliqau.github.io/" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{pageTitle}</title>
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.postNominal}: ${site.role}`} />
+    <meta property="profile:first_name" content="Rizwan Ali" />
+    <meta property="profile:last_name" content="Shah" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
     <script is:inline>
-      const theme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (theme === 'dark' || (!theme && prefersDark)) {
-        document.documentElement.classList.add('dark');
-      }
+      (function () {
+        var theme = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (theme === 'dark' || (!theme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
     </script>
   </head>
   <body class="min-h-screen">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+    >
+      Skip to content
+    </a>
     <slot />
     <script>
-      const toggle = document.getElementById('theme-toggle');
-      toggle?.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
+      const root = document.documentElement;
+
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
       });
+
+      const menuButton = document.getElementById('menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      const setMenu = (open: boolean) => {
+        if (!menuButton || !mobileNav) return;
+        mobileNav.classList.toggle('hidden', !open);
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menuButton.querySelector('[data-menu-open]')?.classList.toggle('hidden', open);
+        menuButton.querySelector('[data-menu-close]')?.classList.toggle('hidden', !open);
+      };
+
+      menuButton?.addEventListener('click', () => {
+        setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+      });
+
+      mobileNav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenu(false);
+      });
+
+      window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+        if (event.matches) setMenu(false);
+      });
+
+      // Highlight the nav link for the section in view.
+      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+      const sections = Array.from(new Set(links.map((l) => l.getAttribute('href'))))
+        .map((href) => (href ? document.querySelector<HTMLElement>(href) : null))
+        .filter((el): el is HTMLElement => el !== null);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const id = `#${entry.target.id}`;
+              links.forEach((link) => {
+                const active = link.getAttribute('href') === id;
+                link.toggleAttribute('aria-current', active);
+                link.classList.toggle('!text-accent', active);
+                link.classList.toggle('dark:!text-accent-bright', active);
+              });
+            });
+          },
+          { rootMargin: '-45% 0px -50% 0px' },
+        );
+        sections.forEach((section) => observer.observe(section));
+      }
     </script>
   </body>
 </html>

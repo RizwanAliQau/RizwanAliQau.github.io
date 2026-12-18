@@ -1,15 +1,17 @@
-# Rizwan Ali Shah — Academic Portfolio
+# Rizwan Ali Shah, Ph.D. — Academic Portfolio
 
-Personal academic portfolio built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), live at **https://rizwanaliqau.github.io**.
+Personal academic site built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), live at **https://rizwanaliqau.github.io**.
 
 ## Features
-- Brand-first hero with optical-grid atmosphere and motion
-- Modular content in `src/data/` for easy updates
-- Research highlights, timeline, publications, and skills
-- Light-first theme with optional dark mode
+- Profile-first hero with an at-a-glance card (position, degree, publication and citation metrics)
+- Research themes linked to the papers and projects behind them
+- Publication list with author highlighting, DOI and preprint links, and per-paper anchors (`#pub-J5`)
+- Industrial projects, experience timeline, education, honours and skills
+- Responsive layout with a mobile menu, light and dark themes
+- SEO: canonical URL, Open Graph / Twitter card image, `schema.org/Person` JSON-LD, sitemap and robots.txt
 - GitHub Actions deployment to GitHub Pages
 
-## Local Development
+## Local development
 
 ```bash
 npm install
@@ -23,16 +25,22 @@ npm run build
 npm run preview
 ```
 
-## Updating Content
+## Updating content
+
+All content lives in `src/data/`; components read from it.
 
 | What to change | File |
 |----------------|------|
-| Bio, email, CV, research highlights | `src/data/site.ts` |
-| Experience & projects | `src/data/experience.ts` |
-| Publications | `src/data/publications.ts` |
-| Skills | `src/data/skills.ts` |
+| Profile, links (Google Scholar, GitHub, LinkedIn), photo, citation metrics, research interests and themes | `src/data/site.ts` |
+| Publications (journal, under review, conference, in preparation) | `src/data/publications.ts` |
+| Experience, industrial projects, education, honours | `src/data/experience.ts` |
+| Technical skills | `src/data/skills.ts` |
+| CV download | replace `public/Rizwan_Ali_Shah_CV.pdf` |
+| Social share image | `public/og-image.png` (1200×630) |
+
+Publication counts in the hero are computed from `publications.ts`; citations and h-index are set by hand in `site.ts` (`metrics`).
 
 ## Deployment
 
-1. Enable **GitHub Pages** → Source: **GitHub Actions**
-2. Push to `main` — `.github/workflows/deploy.yml` builds and deploys automatically
+1. Enable **GitHub Pages** → Source: **Deploy from a branch** → `gh-pages`
+2. Push to `main`: `.github/workflows/deploy.yml` builds the site and publishes `dist/` to the `gh-pages` branch

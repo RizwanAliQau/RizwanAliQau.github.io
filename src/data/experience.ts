@@ -3,63 +3,144 @@ export interface ExperienceEntry {
   organization: string;
   period: string;
   location: string;
-  summary: string;
-  projects?: {
-    title: string;
-    funding: string;
-    description: string;
-  }[];
-  highlights?: string[];
+  highlights: string[];
 }
 
 export const experience: ExperienceEntry[] = [
   {
-    role: 'Research & Development Engineer',
-    organization: 'MSIS Lab, Chungbuk National University',
-    period: 'Sep 2025 — Present',
-    location: 'Cheongju, South Korea',
-    summary:
-      'Applying PhD expertise in deep learning-based anomaly detection to design robust, scalable vision systems for smart manufacturing and industrial inspection.',
+    role: 'AI Research and Development Engineer',
+    organization: 'MSIS Robotics',
+    period: 'Sep 2025 – Present',
+    location: 'South Korea',
     highlights: [
-      'Self-supervised learning pipelines for defect detection and segmentation',
-      'Synthetic anomaly generation for label-efficient model training',
-      'Deployment-oriented research for real-time visual inspection systems',
+      'Develop and optimise deep learning models for industrial vision, defect detection and quality control.',
+      'Design image-processing algorithms that remain robust under variable and challenging manufacturing conditions.',
+      'Apply self-supervised learning and synthetic anomaly generation to reduce dependence on scarce defective samples.',
+      'Build and curate large labelled datasets combining synthetic and real industrial images.',
+      'Integrate vision systems with robots and automated manufacturing workflows alongside cross-disciplinary teams.',
     ],
   },
   {
-    role: 'Research Assistant / AI Research Engineer',
-    organization: 'Chungbuk National University',
-    period: 'Mar 2021 — Aug 2025',
-    location: 'Cheongju, South Korea',
-    summary:
-      'Conducted doctoral research on industrial visual anomaly detection, developing novel self-supervised frameworks, datasets, and publication-grade evaluation pipelines.',
+    role: 'Lecturer, Department of Electronics',
+    organization: 'Quaid-i-Azam University',
+    period: '2018 – 2021',
+    location: 'Islamabad, Pakistan',
+    highlights: [
+      'Taught Computer Vision, Digital Image Processing, Computer Programming and Applied Electronics.',
+      'Designed lectures, laboratory exercises and assessments using Python, MATLAB and image-processing tools.',
+      'Supervised undergraduate research and capstone projects in computer vision, machine learning and electronics.',
+    ],
+  },
+];
+
+export interface ProjectGroup {
+  organization: string;
+  /** Short label used in compact references. */
+  label: string;
+  period: string;
+  projects: { title: string; period?: string; description: string }[];
+}
+
+export const projectGroups: ProjectGroup[] = [
+  {
+    organization: 'MSIS Robotics',
+    label: 'MSIS Robotics',
+    period: '2025 – Present',
     projects: [
       {
-        title: 'Ministry of SMEs and Startups Project',
-        funding: '66M KRW',
+        title: 'Robotic screw fastening for label and mobile printers',
         description:
-          'Contributed to government-funded R&D on intelligent visual inspection systems for small and medium manufacturing enterprises, focusing on practical anomaly detection deployment.',
+          'Vision pipeline that locates screw-hole centres so a robot arm can fasten screws automatically.',
       },
       {
-        title: 'IITP National Project',
-        funding: '1.3B+ KRW',
-        description:
-          'Participated in a large-scale national ICT R&D initiative developing AI-driven computer vision solutions, CNN accelerators, and smart-factory inspection technologies.',
+        title: 'Cylinder-block anomaly detection',
+        description: 'Detection and localisation of dents, bubbles and chips on automotive cylinder blocks.',
       },
-    ],
-    highlights: [
-      'Developed PAI-Lib: a pseudo-anomaly insertion library for diverse synthetic defect generation',
-      'Proposed TASAD: a two-stage coarse-to-fine anomaly segmentation model (Image and Vision Computing, 2023)',
-      'Built a connector anomaly dataset with 6,500+ samples across eight defect categories',
-      'Explored multi-class anomaly detection (MCAD) with tailored augmentation and composite losses',
+      {
+        title: 'Monitor and cabinet assembly inspection',
+        description: 'Detection and localisation of screw, connector and component deformation.',
+      },
     ],
   },
   {
-    role: 'Teaching Assistant',
-    organization: 'Quaid-i-Azam University',
-    period: 'Mar 2018 — Jan 2021',
+    organization: 'Ph.D. research projects, Chungbuk National University',
+    label: 'Ph.D. research',
+    period: '2022 – 2025',
+    projects: [
+      {
+        title: 'AI robot inspection for connector anomalies',
+        period: '2024 – 2025',
+        description: 'Robotic vision pipeline for real-time connector localisation and anomaly inspection.',
+      },
+      {
+        title: 'FPCB defect inspection for electric-vehicle batteries',
+        period: '2023 – 2024',
+        description: 'High-precision defect detection and localisation on flexible printed circuit boards.',
+      },
+      {
+        title: 'Malfunction detection in injection moulding',
+        period: '2023 – 2024',
+        description:
+          'Self-supervised inspection combining detector models, template matching and colour pseudo-anomalies.',
+      },
+      {
+        title: 'Connector assembly anomaly detection',
+        period: '2023',
+        description: 'Deep learning and self-supervised feature learning for assembly inspection.',
+      },
+      {
+        title: 'Electric-vehicle battery assembly anomaly detection',
+        period: '2022',
+        description:
+          'Generative anomaly modelling and synthetic defect generation for scarce defective samples.',
+      },
+    ],
+  },
+];
+
+export interface EducationEntry {
+  degree: string;
+  institution: string;
+  period: string;
+  location: string;
+  detailLabel: string;
+  detail: string;
+}
+
+export const education: EducationEntry[] = [
+  {
+    degree: 'Ph.D. in Electronics Engineering',
+    institution: 'Chungbuk National University',
+    period: '2021 – 2025',
+    location: 'Cheongju, South Korea',
+    detailLabel: 'Dissertation',
+    detail:
+      'Self-Supervised Deep Learning Technique for Multi-Class Industrial Anomaly Detection Based on Synthetic Anomaly Insertion',
+  },
+  {
+    degree: 'M.Phil. in Electronics',
+    institution: 'Quaid-i-Azam University',
+    period: '2015 – 2017',
     location: 'Islamabad, Pakistan',
-    summary:
-      'Supported undergraduate and graduate instruction in electronics and signal processing while developing foundations in machine learning and image analysis.',
+    detailLabel: 'Concentration',
+    detail: 'Digital image processing and pattern recognition',
+  },
+];
+
+export const awards = [
+  {
+    period: '2021 – 2025',
+    title: 'Brain Korea 21 (BK21) Graduate Fellowship',
+    issuer: 'National Research Foundation of Korea',
+  },
+  {
+    period: '2024',
+    title: 'MSIS Lab Scholarship',
+    issuer: 'For industry–academia technology excellence',
+  },
+  {
+    period: '2022',
+    title: 'Best Poster Award',
+    issuer: '8th International Conference on Next Generation Computing',
   },
 ];

@@ -5,53 +5,42 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Instrument Serif"', 'Georgia', 'serif'],
-        sans: ['"DM Sans Variable"', 'DM Sans', 'system-ui', 'sans-serif'],
+        serif: ['"Source Serif 4 Variable"', 'Georgia', 'Cambria', 'serif'],
+        sans: ['"Inter Variable"', 'Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
       },
       colors: {
+        // Light theme text
         ink: {
-          DEFAULT: '#102A43',
-          muted: '#486581',
-          faint: '#829AB1',
+          DEFAULT: '#0F1B2D',
+          muted: '#475569',
+          faint: '#64748B',
         },
-        paper: {
-          DEFAULT: '#F7FAFC',
-          soft: '#EBF4F8',
-          border: '#D9E2EC',
+        // Hairlines and surfaces
+        line: {
+          DEFAULT: '#E2E8F0',
+          strong: '#CBD5E1',
         },
-        signal: {
-          DEFAULT: '#0F766E',
-          soft: '#CCFBF1',
-          deep: '#115E59',
+        surface: {
+          DEFAULT: '#FFFFFF',
+          alt: '#F7F9FC',
+        },
+        // Brand blue, matched to the CV
+        accent: {
+          DEFAULT: '#1E4E8C',
+          deep: '#163B6B',
+          soft: '#EAF1FA',
+          bright: '#8FB8EA',
+        },
+        // Dark theme surfaces
+        night: {
+          DEFAULT: '#0B1220',
+          raised: '#111B2E',
+          line: '#1F2A3F',
         },
       },
       maxWidth: {
-        prose: '65ch',
-        site: '70rem',
-      },
-      boxShadow: {
-        glow: '0 0 80px -20px rgba(15, 118, 110, 0.35)',
-      },
-      keyframes: {
-        rise: {
-          '0%': { opacity: '0', transform: 'translateY(18px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        fade: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        drift: {
-          '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
-          '50%': { transform: 'translate3d(2%, -1.5%, 0) scale(1.04)' },
-        },
-      },
-      animation: {
-        rise: 'rise 0.8s ease-out both',
-        'rise-delay': 'rise 0.8s ease-out 0.12s both',
-        'rise-delay-2': 'rise 0.8s ease-out 0.24s both',
-        fade: 'fade 1s ease-out both',
-        drift: 'drift 18s ease-in-out infinite',
+        prose: '68ch',
+        site: '72rem',
       },
     },
   },

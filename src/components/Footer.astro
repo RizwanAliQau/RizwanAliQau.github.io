@@ -1,0 +1,10 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="border-t border-line py-8 dark:border-night-line">
+  <div class="shell flex flex-col gap-2 text-sm text-ink-faint dark:text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+    <p>© {new Date().getFullYear()} {site.name}</p>
+    <p>Last updated {site.updated}</p>
+  </div>
+</footer>

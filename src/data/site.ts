@@ -1,41 +1,84 @@
 export const site = {
   name: 'Rizwan Ali Shah',
-  title: 'Rizwan Ali Shah — Deep Learning Researcher',
+  postNominal: 'Ph.D.',
+  title: 'Rizwan Ali Shah, Ph.D. — AI Research & Development Engineer',
   description:
-    'PhD researcher in Electronics Engineering specializing in computer vision, self-supervised learning, and industrial anomaly detection.',
+    'AI research and development engineer specialising in industrial computer vision and visual anomaly detection. Ph.D. in Electronics Engineering, Chungbuk National University.',
+  url: 'https://rizwanaliqau.github.io',
+  role: 'AI Research and Development Engineer',
+  organization: 'MSIS Robotics',
+  tagline: 'Industrial computer vision · Visual anomaly detection',
+  location: 'South Korea',
   email: 'rizwanali@cbnu.ac.kr',
   cvPath: '/Rizwan_Ali_Shah_CV.pdf',
-  location: 'Cheongju, South Korea',
-  role: 'Deep Learning Researcher',
-  focusLine: 'Computer vision, self-supervised learning, and industrial anomaly detection for smart manufacturing.',
-  affiliations: [
-    { label: 'MSIS Lab', href: 'https://www.cbnu.msislab.com' },
-    { label: 'GitHub', href: 'https://github.com/RizwanAliQau' },
-    {
-      label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/rizwan-ali-3a0820148',
-    },
+  // Optional headshot served from /public, e.g. '/headshot.jpg'. Leave empty to hide.
+  photo: '',
+  updated: 'December 2026',
+  profile: [
+    'I am an AI researcher and engineer specialising in deep learning for industrial visual inspection. My Ph.D. research developed self-supervised, multi-class anomaly detection that is trained without real defective samples, using synthetic anomaly insertion.',
+    'I now build production robot-vision and defect-inspection systems at MSIS Robotics. My work appears in Image and Vision Computing, IEEE Access, Scientific Reports and the Journal of King Saud University – Computer and Information Sciences, and I taught computer vision and image processing at university level for three years.',
   ],
-  about: `I design scalable vision systems that combine synthetic anomaly generation, pseudo-anomaly insertion, and efficient deep learning architectures for robust, label-efficient visual inspection. My research contributions include PAI-Lib, TASAD, and multi-class anomaly detection frameworks validated on MVTec, VisA, and KolektorSDD2.`,
-  education: 'Ph.D. Electronics Engineering · Chungbuk National University',
-  footerFocus:
-    'Currently focused on agentic AI, model optimization, and deploying research-grade anomaly detection systems for real-world industrial applications.',
+  links: {
+    // Paste your Google Scholar profile URL here to show the Scholar link.
+    scholar: '',
+    github: 'https://github.com/RizwanAliQau',
+    linkedin: 'https://www.linkedin.com/in/rizwan-ali-3a0820148',
+  },
+  // Update these from Google Scholar when they change.
+  metrics: {
+    citations: 48,
+    hIndex: 4,
+    asOf: 'Dec 2026',
+  },
+  researchInterests: [
+    'Visual anomaly detection and segmentation',
+    'Self-supervised and unsupervised learning',
+    'Synthetic anomaly generation',
+    'Multi-class and few-shot anomaly detection',
+    'Continual and federated learning',
+    'Robotic vision for automated manufacturing',
+  ],
 };
 
-export const researchHighlights = [
+export interface ResearchTheme {
+  title: string;
+  summary: string;
+  /** Publication ids from publications.ts */
+  papers?: string[];
+  /** Project titles from experience.ts, for themes backed by industrial work */
+  projects?: string[];
+  /** In-page link shown under the theme */
+  link?: { href: string; label: string };
+}
+
+export const researchThemes: ResearchTheme[] = [
   {
-    name: 'PAI-Lib',
-    blurb:
-      'A pseudo-anomaly insertion library for diverse synthetic defect generation that strengthens self-supervised visual inspection.',
+    title: 'Synthetic anomaly insertion',
+    summary:
+      'Training anomaly detectors without real defective samples by inserting diverse, realistic pseudo-anomalies into normal images, from colour perturbations to patch-shuffled superpixels placed inside foreground regions.',
+    papers: ['J5', 'J4', 'C4'],
   },
   {
-    name: 'TASAD',
-    blurb:
-      'A two-stage coarse-to-fine anomaly segmentation model published in Image and Vision Computing (2023).',
+    title: 'Anomaly detection and segmentation models',
+    summary:
+      'Architectures that localise defects at pixel level: coarse-to-fine two-stage segmentation, multi-signal dual-decoder networks, and dual-head reconstruction that unifies unsupervised and supervised learning.',
+    papers: ['J3', 'J2', 'R2'],
   },
   {
-    name: 'MCAD',
-    blurb:
-      'Multi-class anomaly detection with tailored augmentation, composite losses, and industrial benchmark validation.',
+    title: 'Continual, few-shot and federated learning',
+    summary:
+      'Extending anomaly detection to settings where data arrives over time, labelled examples are scarce, or data stays on separate clients: one-shot continual subspace refinement and federated self-training.',
+    papers: ['R1', 'J1'],
+  },
+  {
+    title: 'Robotic vision for manufacturing',
+    summary:
+      'Turning research into production robot-vision and defect-inspection systems: guiding robot arms, and detecting and localising defects on parts and assemblies.',
+    projects: [
+      'Robotic screw fastening for label and mobile printers',
+      'Cylinder-block anomaly detection',
+      'FPCB defect inspection for electric-vehicle batteries',
+    ],
+    link: { href: '#projects', label: 'All industrial projects' },
   },
 ];

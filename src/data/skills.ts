@@ -5,22 +5,27 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: 'Deep Learning Frameworks',
-    items: ['PyTorch', 'TensorFlow', 'Keras'],
-  },
-  {
-    title: 'Development Tools',
-    items: ['Python', 'OpenCV', 'MATLAB', 'LaTeX', 'Git', 'Linux'],
-  },
-  {
-    title: 'Research Specialties',
+    title: 'Methods',
     items: [
-      'Computer Vision',
-      'Self-Supervised Learning',
-      'Industrial Anomaly Detection',
-      'Pseudo-Anomaly Insertion',
-      'Visual Inspection Systems',
-      'Deep Learning Architecture Design',
+      'Deep learning',
+      'Self-supervised learning',
+      'Anomaly detection and segmentation',
+      'Synthetic data generation',
+      'CNNs',
+      'Vision Transformers',
+      'Autoencoders',
     ],
+  },
+  {
+    title: 'Frameworks',
+    items: ['PyTorch', 'TensorFlow', 'OpenCV'],
+  },
+  {
+    title: 'Languages',
+    items: ['Python', 'MATLAB'],
+  },
+  {
+    title: 'Tools',
+    items: ['Linux', 'Docker', 'Git', 'LaTeX'],
   },
 ];
