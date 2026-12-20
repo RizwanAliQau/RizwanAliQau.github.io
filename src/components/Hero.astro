@@ -20,39 +20,51 @@ const profiles = [
 ].filter(Boolean) as { href: string; label: string; icon: 'scholar' | 'github' | 'linkedin' }[];
 ---
 
-<section id="top" class="relative overflow-hidden">
+<section id="top" class="relative overflow-hidden bg-[#0C141C] text-white">
+  <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <div
-    class="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-gradient-to-b from-accent-soft/70 to-transparent dark:from-accent/10"
+    class="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-accent/20 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute -left-16 bottom-0 h-64 w-64 rounded-full bg-copper/15 blur-3xl"
     aria-hidden="true"
   >
   </div>
 
-  <div class="shell relative grid gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-16 lg:py-24">
+  <div class="shell relative grid gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1.15fr)_22.5rem] lg:items-end lg:gap-16 lg:py-24">
     <div>
-      <p class="eyebrow">{site.role} · {site.organization}</p>
-      <h1 class="mt-4 font-serif text-[2.5rem] font-semibold leading-[1.08] tracking-tight text-strong sm:text-5xl lg:text-[3.5rem]">
-        {site.name}<span class="font-normal text-ink-faint dark:text-slate-500"
-          ><span class="hidden sm:inline">, </span><span class="block sm:inline">{site.postNominal}</span></span
-        >
-      </h1>
-      <p class="mt-4 text-lg text-ink-muted dark:text-slate-300 sm:text-xl">{site.tagline}</p>
+      <p class="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-bright">
+        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-bright"></span>
+        <span>{site.role}</span>
+        <span class="text-white/30">·</span>
+        <span>{site.organization}</span>
+      </p>
 
-      <div class="mt-7 max-w-prose space-y-4 text-[15px] leading-7 text-muted sm:text-base">
-        {site.profile.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
+      <h1 class="mt-6 font-serif text-[2.55rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.15rem]">
+        <span class="block sm:inline">{site.name}</span>
+        <span class="mt-1 block font-normal text-white/45 sm:mt-0 sm:inline sm:text-[0.55em]">
+          <span class="hidden sm:inline">, </span>{site.postNominal}
+        </span>
+      </h1>
+
+      <p class="mt-5 max-w-xl text-lg text-white/75 sm:text-xl">{site.tagline}</p>
+      <p class="mt-5 max-w-2xl text-[15px] leading-7 text-white/65 sm:text-base">{site.lead}</p>
 
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href={site.cvPath} class="btn-primary" download>
+        <a href={site.cvPath} class="btn-primary !bg-accent-bright !text-night hover:!bg-white" download>
           <Icon name="download" />
           Download CV
         </a>
-        <a href={`mailto:${site.email}`} class="btn-secondary">
+        <a href={`mailto:${site.email}`} class="btn-hero">
           <Icon name="mail" />
           {site.email}
         </a>
+        <a href="#research" class="btn-hero">View research</a>
       </div>
 
-      <ul class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+      <ul class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/60">
         {
           profiles.map((p) => (
             <li>
@@ -60,7 +72,7 @@ const profiles = [
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 transition-colors hover:text-accent dark:hover:text-accent-bright"
+                class="inline-flex items-center gap-2 transition-colors hover:text-accent-bright"
               >
                 <Icon name={p.icon} />
                 {p.label}
@@ -75,7 +87,7 @@ const profiles = [
       </ul>
     </div>
 
-    <aside class="card p-6 shadow-[0_1px_2px_rgba(15,27,45,0.04),0_12px_32px_-12px_rgba(15,27,45,0.12)] dark:shadow-none" aria-label="At a glance">
+    <aside class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm" aria-label="At a glance">
       {
         site.photo && (
           <img
@@ -83,37 +95,46 @@ const profiles = [
             alt={`Portrait of ${site.name}`}
             width="96"
             height="96"
-            class="mb-5 h-24 w-24 rounded-full object-cover ring-1 ring-line dark:ring-night-line"
+            class="mb-5 h-24 w-24 rounded-full object-cover ring-1 ring-white/20"
           />
         )
       }
-      <p class="subhead">At a glance</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">At a glance</p>
       <dl class="mt-4 space-y-4 text-sm">
         <div>
-          <dt class="text-ink-faint dark:text-slate-500">Position</dt>
-          <dd class="mt-0.5 font-medium text-strong">{site.role}</dd>
-          <dd class="text-muted">{site.organization}</dd>
+          <dt class="text-white/40">Position</dt>
+          <dd class="mt-0.5 font-medium text-white">{site.role}</dd>
+          <dd class="text-white/60">{site.organization}</dd>
         </div>
         <div>
-          <dt class="text-ink-faint dark:text-slate-500">Education</dt>
-          <dd class="mt-0.5 font-medium text-strong">{phd.degree}</dd>
-          <dd class="text-muted">{phd.institution}, {phd.period.split('–').pop()?.trim()}</dd>
+          <dt class="text-white/40">Education</dt>
+          <dd class="mt-0.5 font-medium text-white">{phd.degree}</dd>
+          <dd class="text-white/60">{phd.institution}, {phd.period.split('–').pop()?.trim()}</dd>
         </div>
       </dl>
 
-      <dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line dark:border-night-line dark:bg-night-line">
+      <dl class="mt-6 grid grid-cols-2 gap-3">
         {
           metrics.map((m) => (
-            <div class="bg-white px-4 py-3.5 dark:bg-night-raised">
-              <dt class="text-xs text-muted">{m.label}</dt>
-              <dd class="mt-1 font-serif text-[1.75rem] font-semibold leading-none text-strong">{m.value}</dd>
+            <div class="rounded-2xl border border-white/10 bg-black/20 px-4 py-3.5">
+              <dt class="text-xs text-white/50">{m.label}</dt>
+              <dd class="mt-1 font-serif text-[1.85rem] font-semibold leading-none text-white">{m.value}</dd>
             </div>
           ))
         }
       </dl>
-      <p class="mt-3 text-xs leading-5 text-ink-faint dark:text-slate-500">
+      <p class="mt-3 text-xs leading-5 text-white/40">
         Citations and h-index from Google Scholar, {site.metrics.asOf}. {underReview.length} further journal papers under review.
       </p>
     </aside>
+  </div>
+</section>
+
+<section id="about" class="border-b border-line/70 dark:border-night-line">
+  <div class="shell grid gap-8 py-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14 lg:py-14">
+    <p class="eyebrow">Profile</p>
+    <div class="max-w-3xl space-y-4 text-[15px] leading-7 text-muted sm:text-base">
+      {site.profile.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
   </div>
 </section>

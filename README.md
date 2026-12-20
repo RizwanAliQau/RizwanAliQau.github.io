@@ -3,10 +3,10 @@
 Personal academic site built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), live at **https://rizwanaliqau.github.io**.
 
 ## Features
-- Profile-first hero with an at-a-glance card (position, degree, publication and citation metrics)
+- Dark editorial hero with role, profile metrics and CV download
 - Research themes linked to the papers and projects behind them
-- Publication list with author highlighting, DOI and preprint links, and per-paper anchors (`#pub-J5`)
-- Industrial projects, experience timeline, education, honours and skills
+- Publication list with author highlighting, DOI, preprint and code links, and per-paper anchors (`#pub-J5`)
+- Industrial projects, open-source research code, experience, education, honours and skills
 - Responsive layout with a mobile menu, light and dark themes
 - SEO: canonical URL, Open Graph / Twitter card image, `schema.org/Person` JSON-LD, sitemap and robots.txt
 - GitHub Actions deployment to GitHub Pages
@@ -31,7 +31,7 @@ All content lives in `src/data/`; components read from it.
 
 | What to change | File |
 |----------------|------|
-| Profile, links (Google Scholar, GitHub, LinkedIn), photo, citation metrics, research interests and themes | `src/data/site.ts` |
+| Profile, links (Google Scholar, GitHub, LinkedIn), photo, citation metrics, research interests, themes and software | `src/data/site.ts` |
 | Publications (journal, under review, conference, in preparation) | `src/data/publications.ts` |
 | Experience, industrial projects, education, honours | `src/data/experience.ts` |
 | Technical skills | `src/data/skills.ts` |

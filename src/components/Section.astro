@@ -1,28 +1,33 @@
 ---
 interface Props {
   id: string;
+  index?: string;
   title: string;
   intro?: string;
   tone?: 'plain' | 'alt';
 }
 
-const { id, title, intro, tone = 'plain' } = Astro.props;
+const { id, index, title, intro, tone = 'plain' } = Astro.props;
 ---
 
 <section
   id={id}
   aria-labelledby={`${id}-title`}
   class:list={[
-    'border-t border-line py-16 dark:border-night-line sm:py-20',
-    tone === 'alt' && 'bg-surface-alt dark:bg-night-raised/40',
+    'py-16 sm:py-24',
+    tone === 'alt' && 'bg-surface-alt/80 dark:bg-night-raised/50',
   ]}
 >
-  <div class="shell grid gap-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
-    <header class="lg:sticky lg:top-24 lg:self-start">
-      <h2 id={`${id}-title`} class="font-serif text-[1.75rem] font-semibold leading-tight tracking-tight text-strong">
+  <div class="shell">
+    <header class="mb-10 max-w-3xl sm:mb-12">
+      <div class="flex items-center gap-3">
+        {index && <span class="font-serif text-sm tabular-nums text-copper dark:text-copper">{index}</span>}
+        <span class="h-px w-10 bg-copper/50" aria-hidden="true"></span>
+      </div>
+      <h2 id={`${id}-title`} class="mt-3 font-serif text-[2rem] font-semibold leading-tight tracking-tight text-strong sm:text-[2.35rem]">
         {title}
       </h2>
-      {intro && <p class="mt-3 max-w-md text-sm leading-6 text-muted">{intro}</p>}
+      {intro && <p class="mt-3 max-w-2xl text-[15px] leading-7 text-muted sm:text-base">{intro}</p>}
     </header>
     <div class="min-w-0">
       <slot />

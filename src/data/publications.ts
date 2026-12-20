@@ -16,6 +16,7 @@ export interface Publication {
   details?: string;
   doi?: string;
   preprint?: string;
+  code?: string;
   firstAuthor?: boolean;
 }
 
@@ -34,6 +35,7 @@ export const publications: Publication[] = [
     status: 'published',
     details: 'vol. 13, pp. 115712–115734',
     doi: '10.1109/ACCESS.2025.3580864',
+    code: 'https://github.com/RizwanAliQau/pail',
     firstAuthor: true,
   },
   {
@@ -57,6 +59,7 @@ export const publications: Publication[] = [
     status: 'published',
     details: 'vol. 139, 104817',
     doi: '10.1016/j.imavis.2023.104817',
+    code: 'https://github.com/RizwanAliQau/tasad',
     firstAuthor: true,
   },
   {
@@ -99,7 +102,7 @@ export const publications: Publication[] = [
     id: 'R1',
     title: 'CSR: Continual Subspace Refinement for One-Shot Industrial Anomaly Detection',
     authors: ['S. H. Leng', 'O. Urmonov', 'R. A. Shah', 'H. W. Kim'],
-    venue: 'Measurement',
+    venue: 'Scientific Reports',
     year: 2026,
     type: 'journal',
     status: 'under-review',
@@ -199,6 +202,14 @@ export const publications: Publication[] = [
     type: 'journal',
     status: 'in-preparation',
     firstAuthor: true,
+  },
+  {
+    id: 'M3',
+    title: 'RuleBookAD: Learning Readable Rule Books for Logical Anomaly Detection',
+    authors: ['R. A. Shah', 'et al.'],
+    venue: 'In preparation',
+    type: 'journal',
+    status: 'in-preparation',
   },
 ];
 

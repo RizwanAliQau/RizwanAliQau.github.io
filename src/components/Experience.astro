@@ -3,15 +3,11 @@ import Section from './Section.astro';
 import { experience } from '../data/experience';
 ---
 
-<Section id="experience" title="Experience" tone="alt">
-  <ol class="relative space-y-10 border-l border-line pl-7 dark:border-night-line sm:pl-9">
+<Section id="experience" index="05" title="Experience">
+  <ol class="space-y-5">
     {
       experience.map((entry) => (
-        <li class="relative">
-          <span
-            class="absolute -left-[calc(1.75rem+5px)] top-2 h-[9px] w-[9px] rounded-full border-2 border-accent bg-white dark:border-accent-bright dark:bg-night sm:-left-[calc(2.25rem+5px)]"
-            aria-hidden="true"
-          />
+        <li class="card p-6 sm:p-7">
           <div class="flex flex-col gap-x-6 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
             <h3 class="font-serif text-xl font-semibold leading-snug text-strong">{entry.role}</h3>
             <p class="shrink-0 text-sm font-medium tabular-nums text-accent dark:text-accent-bright">{entry.period}</p>
@@ -22,7 +18,7 @@ import { experience } from '../data/experience';
           <ul class="mt-4 max-w-prose space-y-2 text-sm leading-6 text-muted">
             {entry.highlights.map((highlight) => (
               <li class="flex gap-3">
-                <span class="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-ink-faint dark:bg-slate-500" aria-hidden="true" />
+                <span class="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent/70 dark:bg-accent-bright" aria-hidden="true" />
                 <span>{highlight}</span>
               </li>
             ))}

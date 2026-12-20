@@ -9,38 +9,43 @@ export default {
         sans: ['"Inter Variable"', 'Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
       },
       colors: {
-        // Light theme text
         ink: {
-          DEFAULT: '#0F1B2D',
-          muted: '#475569',
-          faint: '#64748B',
+          DEFAULT: '#14202B',
+          muted: '#4E5C68',
+          faint: '#6B7884',
         },
-        // Hairlines and surfaces
         line: {
-          DEFAULT: '#E2E8F0',
-          strong: '#CBD5E1',
+          DEFAULT: '#DDD6C8',
+          strong: '#C9C0B0',
         },
         surface: {
-          DEFAULT: '#FFFFFF',
-          alt: '#F7F9FC',
+          DEFAULT: '#F6F3EC',
+          alt: '#EFEBE2',
+          card: '#FFFcf7',
         },
-        // Brand blue, matched to the CV
         accent: {
-          DEFAULT: '#1E4E8C',
-          deep: '#163B6B',
-          soft: '#EAF1FA',
-          bright: '#8FB8EA',
+          DEFAULT: '#0F5F6B',
+          deep: '#0B4852',
+          soft: '#E4F1F2',
+          bright: '#7EC8C4',
         },
-        // Dark theme surfaces
+        copper: {
+          DEFAULT: '#A97845',
+          soft: '#F3E6D4',
+        },
         night: {
-          DEFAULT: '#0B1220',
-          raised: '#111B2E',
-          line: '#1F2A3F',
+          DEFAULT: '#0B1218',
+          raised: '#121B24',
+          line: '#243140',
         },
       },
       maxWidth: {
         prose: '68ch',
-        site: '72rem',
+        site: '74rem',
+      },
+      boxShadow: {
+        card: '0 1px 1px rgba(20, 32, 43, 0.04), 0 18px 40px -24px rgba(20, 32, 43, 0.28)',
+        lift: '0 10px 30px -18px rgba(15, 95, 107, 0.45)',
       },
     },
   },

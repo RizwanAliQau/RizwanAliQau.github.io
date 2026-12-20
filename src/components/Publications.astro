@@ -14,6 +14,7 @@ const groups = [
 
 <Section
   id="publications"
+  index="02"
   title="Publications"
   intro="Peer-reviewed work on visual anomaly detection, self-supervised learning and industrial computer vision."
   tone="alt"
@@ -21,7 +22,7 @@ const groups = [
   <div class="space-y-12">
     {
       groups.map((group) => (
-        <div>
+        <div class="card p-5 sm:p-7">
           <h3 class="subhead flex items-baseline gap-2 border-b border-line pb-3 dark:border-night-line">
             {group.title}
             <span class="font-normal tabular-nums text-ink-faint/80 dark:text-slate-500">({group.items.length})</span>

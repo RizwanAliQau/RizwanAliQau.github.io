@@ -47,8 +47,8 @@ const personSchema = {
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1218" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content={site.name} />
@@ -116,9 +116,19 @@ const personSchema = {
         if (event.key === 'Escape') setMenu(false);
       });
 
-      window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+      window.matchMedia('(min-width: 1280px)').addEventListener('change', (event) => {
         if (event.matches) setMenu(false);
       });
+
+      const progress = document.getElementById('scroll-progress');
+      const updateProgress = () => {
+        if (!progress) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const value = max > 0 ? window.scrollY / max : 0;
+        progress.style.transform = `scaleX(${Math.min(1, Math.max(0, value))})`;
+      };
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
 
       // Highlight the nav link for the section in view.
       const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
@@ -126,24 +136,32 @@ const personSchema = {
         .map((href) => (href ? document.querySelector<HTMLElement>(href) : null))
         .filter((el): el is HTMLElement => el !== null);
 
-      if ('IntersectionObserver' in window && sections.length) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              const id = `#${entry.target.id}`;
-              links.forEach((link) => {
-                const active = link.getAttribute('href') === id;
-                link.toggleAttribute('aria-current', active);
-                link.classList.toggle('!text-accent', active);
-                link.classList.toggle('dark:!text-accent-bright', active);
-              });
-            });
-          },
-          { rootMargin: '-45% 0px -50% 0px' },
-        );
-        sections.forEach((section) => observer.observe(section));
-      }
+      const setActive = (id: string | null) => {
+        links.forEach((link) => {
+          const active = Boolean(id) && link.getAttribute('href') === id;
+          link.toggleAttribute('aria-current', active);
+          link.classList.toggle('!text-accent', active);
+          link.classList.toggle('dark:!text-accent-bright', active);
+        });
+      };
+
+      const updateActive = () => {
+        if (window.scrollY < 120) {
+          setActive(null);
+          return;
+        }
+        let current: string | null = null;
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= 160) current = `#${section.id}`;
+        }
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+        if (atBottom) current = '#contact';
+        setActive(current);
+      };
+
+      updateActive();
+      window.addEventListener('scroll', updateActive, { passive: true });
+      window.addEventListener('resize', updateActive);
     </script>
   </body>
 </html>

@@ -6,32 +6,40 @@ const nav = [
   { href: '#research', label: 'Research' },
   { href: '#publications', label: 'Publications' },
   { href: '#projects', label: 'Projects' },
+  { href: '#code', label: 'Code' },
   { href: '#experience', label: 'Experience' },
   { href: '#education', label: 'Education' },
   { href: '#contact', label: 'Contact' },
 ];
 ---
 
+<div id="scroll-progress" class="fixed inset-x-0 top-0 z-[70] h-0.5 origin-left scale-x-0 bg-accent dark:bg-accent-bright" aria-hidden="true"></div>
+
 <header
   id="site-header"
-  class="sticky top-0 z-50 border-b border-line/80 bg-white/85 backdrop-blur-md dark:border-night-line dark:bg-night/85"
+  class="sticky top-0 z-50 border-b border-line/70 bg-surface/85 backdrop-blur-md dark:border-night-line dark:bg-night/85"
 >
-  <div class="shell flex h-16 items-center justify-between gap-6">
-    <a href="#top" class="group flex items-baseline gap-1.5 whitespace-nowrap">
-      <span class="font-serif text-lg font-semibold tracking-tight text-strong transition-colors group-hover:text-accent dark:group-hover:text-accent-bright">
-        {site.name}
+  <div class="shell flex h-[4.25rem] items-center justify-between gap-6">
+    <a href="#top" class="group flex items-center gap-3">
+      <span class="grid h-9 w-9 place-items-center rounded-full bg-ink text-[11px] font-semibold tracking-[0.14em] text-white dark:bg-accent-bright dark:text-night">
+        {site.initials}
       </span>
-      <span class="hidden text-sm text-ink-faint dark:text-slate-500 sm:inline">{site.postNominal}</span>
+      <span class="hidden min-[360px]:block">
+        <span class="block font-serif text-[1.05rem] font-semibold leading-none tracking-tight text-strong transition-colors group-hover:text-accent dark:group-hover:text-accent-bright">
+          {site.name}
+        </span>
+        <span class="mt-1 block text-[11px] uppercase tracking-[0.14em] text-ink-faint dark:text-slate-500">{site.postNominal}</span>
+      </span>
     </a>
 
-    <div class="flex items-center gap-2">
-      <nav aria-label="Primary" class="hidden items-center gap-1 lg:flex">
+    <div class="flex items-center gap-1.5">
+      <nav aria-label="Primary" class="hidden items-center gap-0.5 xl:flex">
         {
           nav.map((item) => (
             <a
               href={item.href}
               data-nav-link
-              class="rounded-md px-3 py-2 text-sm text-ink-muted transition-colors hover:bg-surface-alt hover:text-ink dark:text-slate-400 dark:hover:bg-night-raised dark:hover:text-white"
+              class="rounded-full px-3 py-2 text-sm text-ink-muted transition-colors hover:bg-white hover:text-ink dark:text-slate-400 dark:hover:bg-night-raised dark:hover:text-white"
             >
               {item.label}
             </a>
@@ -48,7 +56,7 @@ const nav = [
         id="theme-toggle"
         type="button"
         aria-label="Toggle dark mode"
-        class="rounded-lg p-2.5 text-ink-muted transition-colors hover:bg-surface-alt hover:text-ink dark:text-slate-400 dark:hover:bg-night-raised dark:hover:text-white"
+        class="rounded-full p-2.5 text-ink-muted transition-colors hover:bg-white hover:text-ink dark:text-slate-400 dark:hover:bg-night-raised dark:hover:text-white"
       >
         <span class="dark:hidden"><Icon name="moon" /></span>
         <span class="hidden dark:inline"><Icon name="sun" /></span>
@@ -60,7 +68,7 @@ const nav = [
         aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobile-nav"
-        class="rounded-lg p-2.5 text-ink-muted transition-colors hover:bg-surface-alt hover:text-ink dark:text-slate-400 dark:hover:bg-night-raised dark:hover:text-white lg:hidden"
+        class="rounded-full p-2.5 text-ink-muted transition-colors hover:bg-white hover:text-ink dark:text-slate-400 dark:hover:bg-night-raised dark:hover:text-white xl:hidden"
       >
         <span data-menu-open><Icon name="menu" class="h-5 w-5" /></span>
         <span data-menu-close class="hidden"><Icon name="close" class="h-5 w-5" /></span>
@@ -71,7 +79,7 @@ const nav = [
   <nav
     id="mobile-nav"
     aria-label="Mobile"
-    class="hidden border-t border-line bg-white dark:border-night-line dark:bg-night lg:hidden"
+    class="hidden border-t border-line bg-surface dark:border-night-line dark:bg-night xl:hidden"
   >
     <div class="shell grid gap-1 py-3">
       {
@@ -79,7 +87,7 @@ const nav = [
           <a
             href={item.href}
             data-nav-link
-            class="rounded-md px-3 py-2.5 text-[15px] text-ink-muted transition-colors hover:bg-surface-alt hover:text-ink dark:text-slate-300 dark:hover:bg-night-raised dark:hover:text-white"
+            class="rounded-xl px-3 py-2.5 text-[15px] text-ink-muted transition-colors hover:bg-white hover:text-ink dark:text-slate-300 dark:hover:bg-night-raised dark:hover:text-white"
           >
             {item.label}
           </a>

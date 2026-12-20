@@ -9,16 +9,22 @@
   html {
     @apply antialiased;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.75rem;
   }
 
   body {
     @apply bg-surface font-sans text-[15px] leading-relaxed text-ink sm:text-base;
     font-feature-settings: 'cv11', 'ss01';
+    background-image:
+      radial-gradient(circle at top left, rgba(15, 95, 107, 0.06), transparent 28rem),
+      linear-gradient(180deg, rgba(255, 252, 247, 0.4), transparent 18rem);
   }
 
   html.dark body {
     @apply bg-night text-slate-200;
+    background-image:
+      radial-gradient(circle at top left, rgba(126, 200, 196, 0.08), transparent 28rem),
+      linear-gradient(180deg, rgba(18, 27, 36, 0.6), transparent 18rem);
   }
 
   ::selection {
@@ -55,11 +61,11 @@
   }
 
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.14em] text-accent dark:text-accent-bright;
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-accent dark:text-accent-bright;
   }
 
   .subhead {
-    @apply text-xs font-semibold uppercase tracking-[0.12em] text-ink-faint dark:text-slate-400;
+    @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-faint dark:text-slate-400;
   }
 
   .text-muted {
@@ -75,26 +81,42 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition duration-200;
   }
 
   .btn-primary {
-    @apply btn bg-accent text-white hover:bg-accent-deep dark:bg-accent-bright dark:text-night dark:hover:bg-white;
+    @apply btn bg-accent text-white shadow-sm hover:bg-accent-deep dark:bg-accent-bright dark:text-night dark:hover:bg-white;
   }
 
   .btn-secondary {
-    @apply btn border border-line-strong bg-white text-ink hover:border-accent/50 hover:text-accent dark:border-night-line dark:bg-night-raised dark:text-slate-200 dark:hover:border-accent-bright/50 dark:hover:text-white;
+    @apply btn border border-line-strong bg-surface-card text-ink hover:border-accent/50 hover:text-accent dark:border-night-line dark:bg-night-raised dark:text-slate-200 dark:hover:border-accent-bright/50 dark:hover:text-white;
+  }
+
+  .btn-hero {
+    @apply btn border border-white/20 bg-white/10 text-white hover:border-white/40 hover:bg-white/15;
   }
 
   .card {
-    @apply rounded-xl border border-line bg-white dark:border-night-line dark:bg-night-raised;
+    @apply rounded-2xl border border-line/80 bg-surface-card shadow-card dark:border-night-line dark:bg-night-raised dark:shadow-none;
+  }
+
+  .card-hover {
+    @apply card transition duration-200 hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-lift dark:hover:border-accent-bright/30;
   }
 
   .chip {
-    @apply inline-flex items-center rounded-md border border-line bg-surface-alt px-2.5 py-1 text-[13px] text-ink-muted dark:border-night-line dark:bg-night dark:text-slate-300;
+    @apply inline-flex items-center rounded-full border border-line bg-white/70 px-3 py-1 text-[13px] text-ink-muted dark:border-night-line dark:bg-night dark:text-slate-300;
   }
 
   .badge {
-    @apply inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide;
+    @apply inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide;
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(126, 200, 196, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(126, 200, 196, 0.08) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse at 70% 20%, black 0%, transparent 72%);
   }
 }
