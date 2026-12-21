@@ -7,6 +7,8 @@ interface Props {
 import '../styles/global.css';
 import { site } from '../data/site';
 import { education, experience } from '../data/experience';
+import displayFont from '../assets/fonts/source-serif-4-display-normal.woff2?url';
+import displayFontItalic from '../assets/fonts/source-serif-4-display-italic.woff2?url';
 
 const { title, description } = Astro.props;
 
@@ -47,6 +49,8 @@ const personSchema = {
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayFontItalic} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0B1218" media="(prefers-color-scheme: dark)" />
 
@@ -116,7 +120,7 @@ const personSchema = {
         if (event.key === 'Escape') setMenu(false);
       });
 
-      window.matchMedia('(min-width: 1280px)').addEventListener('change', (event) => {
+      window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
         if (event.matches) setMenu(false);
       });
 

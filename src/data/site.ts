@@ -10,15 +10,13 @@ export const site = {
   url: 'https://rizwanaliqau.github.io',
   role: 'AI Research and Development Engineer',
   organization: 'MSIS Robotics',
-  tagline: 'Industrial computer vision and visual anomaly detection',
+  /** Line under the name in the hero. */
+  headline: 'AI Research & Development Engineer at MSIS Robotics',
+  tagline: 'I teach machines to spot defects from a handful of examples.',
   location: 'South Korea',
   email: 'rizwanali@cbnu.ac.kr',
   cvPath: '/Rizwan_Ali_Shah_CV.pdf',
-  // Optional headshot served from /public, e.g. '/headshot.jpg'. Leave empty to hide.
-  photo: '',
   updated: 'December 2026',
-  lead:
-    'I design self-supervised inspection models that find industrial defects when real defective samples are scarce, and I ship those methods as production robot-vision systems.',
   profile: [
     'I am an AI researcher and engineer specialising in deep learning for industrial visual inspection. My Ph.D. research developed self-supervised, multi-class anomaly detection that is trained without real defective samples, using synthetic anomaly insertion.',
     'I now build production robot-vision and defect-inspection systems at MSIS Robotics. My work appears in Image and Vision Computing, IEEE Access, Scientific Reports and the Journal of King Saud University – Computer and Information Sciences, and I taught computer vision and image processing at university level for three years.',
@@ -29,6 +27,30 @@ export const site = {
     github: 'https://github.com/RizwanAliQau',
     linkedin: 'https://www.linkedin.com/in/rizwan-ali-3a0820148',
   },
+  /**
+   * Photo strip under the hero. `image` is a file name in src/assets/hero/,
+   * `project` is the exact project title in experience.ts it links to.
+   */
+  showcase: [
+    {
+      label: 'Cylinder block inspection',
+      image: 'cylinder-block.jpg',
+      alt: 'Machined engine cylinder block with a small surface chip marked by a red box',
+      project: 'Cylinder-block anomaly detection',
+    },
+    {
+      label: 'Flexible circuit inspection',
+      image: 'flexible-circuit.jpg',
+      alt: 'Flexible printed circuit with copper traces and a fibre-like defect marked by a red box',
+      project: 'FPCB defect inspection for electric-vehicle batteries',
+    },
+    {
+      label: 'Vision-guided fastening',
+      image: 'fastening.jpg',
+      alt: 'Robotic screwdriver fastening a screw on a circuit board',
+      project: 'Robotic screw fastening for label and mobile printers',
+    },
+  ],
   // Update these from Google Scholar when they change.
   metrics: {
     citations: 51,

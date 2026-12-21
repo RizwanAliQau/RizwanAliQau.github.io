@@ -50,6 +50,10 @@ export interface FlowVideo {
   steps: string[];
 }
 
+/** In-page anchor id for a project, e.g. "#project-cylinder-block-anomaly-detection". */
+export const projectAnchor = (title: string) =>
+  `project-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+
 export interface Project {
   title: string;
   period?: string;

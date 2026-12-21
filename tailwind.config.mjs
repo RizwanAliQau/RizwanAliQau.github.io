@@ -6,6 +6,7 @@ export default {
     extend: {
       fontFamily: {
         serif: ['"Source Serif 4 Variable"', 'Georgia', 'Cambria', 'serif'],
+        display: ['"Source Serif Display"', '"Source Serif 4 Variable"', 'Georgia', 'serif'],
         sans: ['"Inter Variable"', 'Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
       },
       colors: {

@@ -1,6 +1,23 @@
 @import '@fontsource-variable/source-serif-4';
 @import '@fontsource-variable/inter';
 
+/* Source Serif 4 at its display optical size (opsz 60, weight 400), used for the name in the hero. */
+@font-face {
+  font-family: 'Source Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/source-serif-4-display-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/source-serif-4-display-italic.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -112,11 +129,11 @@
     @apply inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide;
   }
 
-  .hero-grid {
-    background-image:
-      linear-gradient(rgba(126, 200, 196, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(126, 200, 196, 0.08) 1px, transparent 1px);
-    background-size: 42px 42px;
-    mask-image: radial-gradient(ellipse at 70% 20%, black 0%, transparent 72%);
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

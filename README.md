@@ -3,7 +3,7 @@
 Personal academic site built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), live at **https://rizwanaliqau.github.io**.
 
 ## Features
-- Dark editorial hero with role, profile metrics and CV download
+- Editorial hero with a signature wordmark, name, profile links and a photo strip of featured projects
 - Research themes linked to the papers and projects behind them
 - Publication list with author highlighting, DOI, preprint and code links, and per-paper anchors (`#pub-J5`)
 - Industrial projects and open-source research code with animated pipeline videos, experience, education, honours and skills
@@ -31,7 +31,8 @@ All content lives in `src/data/`; components read from it.
 
 | What to change | File |
 |----------------|------|
-| Profile, links (Google Scholar, GitHub, LinkedIn), photo, citation metrics, research interests, themes and software | `src/data/site.ts` |
+| Profile, hero lines, links (Google Scholar, GitHub, LinkedIn), hero photo strip (`showcase`), citation metrics, research interests, themes and software | `src/data/site.ts` |
+| Hero photos | `src/assets/hero/` (resized to AVIF/WebP at build time) |
 | Publications (journal, under review, conference, in preparation) | `src/data/publications.ts` |
 | Experience, industrial projects, education, honours | `src/data/experience.ts` |
 | Technical skills | `src/data/skills.ts` |
@@ -39,7 +40,7 @@ All content lives in `src/data/`; components read from it.
 | Social share image | `public/og-image.png` (1200×630) |
 | Flow videos (projects and code) | `public/videos/`, generated from `tools/flow-videos/` (see its README) |
 
-Publication counts in the hero are computed from `publications.ts`; citations and h-index are set by hand in `site.ts` (`metrics`).
+Publication counts in the profile section are computed from `publications.ts`; citations and h-index are set by hand in `site.ts` (`metrics`).
 
 ## Deployment
 
