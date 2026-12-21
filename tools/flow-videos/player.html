@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'SS4';src:url('../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2') format('woff2');font-weight:200 900}
+@font-face{font-family:'Inter';src:url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900}
+html,body{margin:0;background:#0B1218}#stage{width:1280px;height:720px}
+</style></head><body><div id="stage"></div>
+<script src="engine.js"></script>
+<script>
+  const scene = new URLSearchParams(location.search).get('scene');
+  const s = document.createElement('script'); s.src = 'scene_' + scene + '.js';
+  s.onload = () => { window.DURATION = SCENE.T.total; window.seek = (t) => { document.getElementById('stage').innerHTML = frame(SCENE, t); }; window.seek(0); window.READY = true; };
+  document.body.appendChild(s);
+</script></body></html>

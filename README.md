@@ -6,7 +6,7 @@ Personal academic site built with [Astro](https://astro.build) and [Tailwind CSS
 - Dark editorial hero with role, profile metrics and CV download
 - Research themes linked to the papers and projects behind them
 - Publication list with author highlighting, DOI, preprint and code links, and per-paper anchors (`#pub-J5`)
-- Industrial projects, open-source research code, experience, education, honours and skills
+- Industrial projects with animated pipeline videos, open-source research code, experience, education, honours and skills
 - Responsive layout with a mobile menu, light and dark themes
 - SEO: canonical URL, Open Graph / Twitter card image, `schema.org/Person` JSON-LD, sitemap and robots.txt
 - GitHub Actions deployment to GitHub Pages
@@ -37,6 +37,7 @@ All content lives in `src/data/`; components read from it.
 | Technical skills | `src/data/skills.ts` |
 | CV download | replace `public/Rizwan_Ali_Shah_CV.pdf` |
 | Social share image | `public/og-image.png` (1200×630) |
+| Project flow videos | `public/videos/`, generated from `tools/flow-videos/` (see its README) |
 
 Publication counts in the hero are computed from `publications.ts`; citations and h-index are set by hand in `site.ts` (`metrics`).
 

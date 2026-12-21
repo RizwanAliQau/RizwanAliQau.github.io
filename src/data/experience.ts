@@ -38,7 +38,15 @@ export interface ProjectGroup {
   /** Short label used in compact references. */
   label: string;
   period: string;
-  projects: { title: string; period?: string; description: string }[];
+  projects: Project[];
+}
+
+export interface Project {
+  title: string;
+  period?: string;
+  description: string;
+  /** Optional animated flow video (served from /public/videos). */
+  video?: { mp4: string; webm: string; poster: string; steps: string[] };
 }
 
 export const projectGroups: ProjectGroup[] = [
@@ -51,14 +59,32 @@ export const projectGroups: ProjectGroup[] = [
         title: 'Robotic screw fastening for label and mobile printers',
         description:
           'Vision pipeline that locates screw-hole centres so a robot arm can fasten screws automatically.',
+        video: {
+          mp4: '/videos/screw-flow.mp4',
+          webm: '/videos/screw-flow.webm',
+          poster: '/videos/screw-flow.jpg',
+          steps: ['Request', 'Capture RGB-D', 'Locate board', 'Detect holes', 'Refine centres', 'Robot coordinates', 'Fasten screws', 'Verify'],
+        },
       },
       {
         title: 'Cylinder-block anomaly detection',
         description: 'Detection and localisation of dents, bubbles and chips on automotive cylinder blocks.',
+        video: {
+          mp4: '/videos/block-flow.mp4',
+          webm: '/videos/block-flow.webm',
+          poster: '/videos/block-flow.jpg',
+          steps: ['Capture 5 surfaces', 'Image quality check', 'ROI mask', 'Normalise & tile', 'Detect defects', 'Post-process', 'OK / NG decision', 'Defect size'],
+        },
       },
       {
         title: 'Monitor and cabinet assembly inspection',
         description: 'Detection and localisation of screw, connector and component deformation.',
+        video: {
+          mp4: '/videos/cabinet-flow.mp4',
+          webm: '/videos/cabinet-flow.webm',
+          poster: '/videos/cabinet-flow.jpg',
+          steps: ['Teach poses', 'Label components', 'Train detector', 'Move & capture', 'Image quality', 'Alignment check', 'Inspect components', 'Verdict'],
+        },
       },
     ],
   },
