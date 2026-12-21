@@ -9,8 +9,12 @@ in headless Chromium and encoded with ffmpeg.
 | `scene_screw.js` | `public/videos/screw-flow.{mp4,webm,jpg}` |
 | `scene_block.js` | `public/videos/block-flow.{mp4,webm,jpg}` |
 | `scene_cabinet.js` | `public/videos/cabinet-flow.{mp4,webm,jpg}` |
+| `scene_pail.js` | `public/videos/pail-flow.{mp4,webm,jpg}` (PAI-Lib) |
+| `scene_tasad.js` | `public/videos/tasad-flow.{mp4,webm,jpg}` (TASAD) |
 
-The videos are schematic: no client names, captured images or internal metrics.
+The industrial project videos (screw, block, cabinet) are schematic: no client
+names, captured images or internal metrics. The PAI-Lib and TASAD videos follow
+the public open-source code.
 
 ## Regenerate
 
@@ -24,4 +28,5 @@ node render.mjs screw /tmp --stills 31   # summary frame, convert to screw-flow.
 ```
 
 Edit step labels and captions in the `steps` array of each scene; keep them in
-sync with `video.steps` in `src/data/experience.ts`.
+sync with `video.steps` in `src/data/experience.ts` (industrial projects) or
+`src/data/site.ts` (open-source code).

@@ -1,3 +1,5 @@
+import type { FlowVideo } from './experience';
+
 export const site = {
   name: 'Rizwan Ali Shah',
   postNominal: 'Ph.D.',
@@ -49,6 +51,7 @@ export interface SoftwareProject {
   href: string;
   language: string;
   paperId?: string;
+  video?: FlowVideo;
 }
 
 export const software: SoftwareProject[] = [
@@ -59,6 +62,12 @@ export const software: SoftwareProject[] = [
     href: 'https://github.com/RizwanAliQau/pail',
     language: 'Python',
     paperId: 'J5',
+    video: {
+      mp4: '/videos/pail-flow.mp4',
+      webm: '/videos/pail-flow.webm',
+      poster: '/videos/pail-flow.jpg',
+      steps: ['Normal image', 'Source-free methods', 'Source-based methods', 'Blend the defect', 'Image + mask', 'Diverse defects', 'Train the model', 'Detect & segment'],
+    },
   },
   {
     name: 'TASAD',
@@ -67,6 +76,12 @@ export const software: SoftwareProject[] = [
     href: 'https://github.com/RizwanAliQau/tasad',
     language: 'Python',
     paperId: 'J3',
+    video: {
+      mp4: '/videos/tasad-flow.mp4',
+      webm: '/videos/tasad-flow.webm',
+      poster: '/videos/tasad-flow.jpg',
+      steps: ['Normal training image', 'Synthetic anomaly', 'CAS: coarse mask', 'Threshold + median', 'SLIC superpixels', 'Crop candidates', 'FAS: fine mask', 'Fuse + score'],
+    },
   },
 ];
 

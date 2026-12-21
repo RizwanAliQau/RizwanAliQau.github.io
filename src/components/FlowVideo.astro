@@ -1,0 +1,55 @@
+---
+import type { FlowVideo } from '../data/experience';
+
+interface Props {
+  video: FlowVideo;
+  /** Accessible name, e.g. "Animated flow of PAI-Lib". */
+  label: string;
+  /** Id of the element that lists the pipeline steps in text. */
+  describedBy?: string;
+}
+
+const { video, label, describedBy } = Astro.props;
+---
+
+<div class="relative bg-night">
+  <video
+    class="flow-video block aspect-video w-full"
+    poster={video.poster}
+    muted
+    loop
+    playsinline
+    controls
+    preload="none"
+    width="1280"
+    height="720"
+    aria-describedby={describedBy}
+    aria-label={label}
+  >
+    <source src={video.mp4} type='video/mp4; codecs="avc1.640028"' />
+    <source src={video.webm} type='video/webm; codecs="vp9"' />
+  </video>
+</div>
+
+<script>
+  // Play flow videos only while they are on screen, and never autoplay for reduced-motion users.
+  const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('video.flow-video'));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) {
+            if (video.preload === 'none') video.preload = 'auto';
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.45 },
+    );
+    videos.forEach((video) => observer.observe(video));
+  }
+</script>
