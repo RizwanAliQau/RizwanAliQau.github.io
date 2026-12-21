@@ -39,16 +39,16 @@ const metrics = [
       {givenNames} <em class="italic">{surname}</em><span class="sr-only">, {site.postNominal}</span>
     </h1>
     <p class="mt-4 text-[1.05rem] font-medium text-ink sm:text-[1.35rem] dark:text-slate-100">{site.headline}</p>
-    <p class="mx-auto mt-2.5 max-w-xl text-[15px] text-ink-muted sm:text-lg dark:text-slate-300">{site.tagline}</p>
+    <p class="mx-auto mt-2.5 max-w-4xl text-balance text-[15px] text-ink-muted sm:text-lg dark:text-slate-300">{site.tagline}</p>
 
-    <ul class="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 sm:gap-x-11">
+    <ul class="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 min-[380px]:gap-x-6 sm:gap-x-11">
       {
         links.map((link) => (
           <li>
             <a
               href={link.href}
               {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              class="group inline-flex items-center gap-1 text-[15px] text-accent-deep transition-colors hover:text-accent sm:text-[17px] dark:text-accent-bright dark:hover:text-white"
+              class="group inline-flex items-center gap-1 text-[14px] text-accent-deep min-[380px]:text-[15px] transition-colors hover:text-accent sm:text-[17px] dark:text-accent-bright dark:hover:text-white"
             >
               {link.label}
               <Icon name="external" class="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

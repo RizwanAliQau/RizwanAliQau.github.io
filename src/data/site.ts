@@ -12,7 +12,7 @@ export const site = {
   organization: 'MSIS Robotics',
   /** Line under the name in the hero. */
   headline: 'AI Research & Development Engineer at MSIS Robotics',
-  tagline: 'I teach machines to spot defects from a handful of examples.',
+  tagline: 'I build industrial inspection systems that learn to find defects without real defective samples.',
   location: 'South Korea',
   email: 'rizwanali@cbnu.ac.kr',
   cvPath: '/Rizwan_Ali_Shah_CV.pdf',
@@ -22,8 +22,7 @@ export const site = {
     'I now build production robot-vision and defect-inspection systems at MSIS Robotics. My work appears in Image and Vision Computing, IEEE Access, Scientific Reports and the Journal of King Saud University – Computer and Information Sciences, and I taught computer vision and image processing at university level for three years.',
   ],
   links: {
-    // Paste your Google Scholar profile URL here to show the Scholar link.
-    scholar: '',
+    scholar: 'https://scholar.google.com/citations?user=0-6zBlkAAAAJ&hl=en',
     github: 'https://github.com/RizwanAliQau',
     linkedin: 'https://www.linkedin.com/in/rizwan-ali-3a0820148',
   },
